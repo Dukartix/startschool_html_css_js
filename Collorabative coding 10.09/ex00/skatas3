@@ -1,0 +1,4 @@
+I can see the issue! There's a stray ß character in your section h2 rule on line 73. Let me fix that:
+
+style.css+1-1
+The fix was removing the stray ß character at the end of the color: #333; line in the section h2 rule. That character was causing a CSS syntax error which could break the styling. Now your CSS should work properly!

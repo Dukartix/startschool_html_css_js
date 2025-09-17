@@ -1,0 +1,109 @@
+To have all three sections parallel to each other horizontally, you need to restructure your layout. Here's what needs to be changed:
+
+Current Issues:
+Your .container has flex-direction: row but the sections are still inside main which doesn't have horizontal flex layout
+The header is inside main with the sections, so it's competing for horizontal space
+The <hr> elements are taking up space between sections
+Changes Needed:
+1. HTML Structure:
+Move the header outside of main or restructure the layout
+Remove the <hr> elements since visual separation will come from different background colors
+2. CSS Changes:
+Change .container back to flex-direction: column
+Make main use display: flex with flex-direction: row
+Give each section flex: 1 to take equal width
+Add background colors to each section
+Add some padding and spacing
+3. Layout Structure:
+
+Container (column)
+├── Header (full width)
+├── Main (row)
+│   ├── Section 1 (red - Māris)
+│   ├── Section 2 (green - Artūrs)  
+│   └── Section 3 (blue - Ēriks)
+└── Footer (full width)
+
+This way you'll have:
+
+Header spanning full width at top
+Three equal columns side by side for the team members
+Footer spanning full width at bottom
+Each person gets their own colored section
+
+
+INSTRUKCIJA: can you tell us which code to put where exactly?
+
+
+I'll read the current CSS file first to see what you have, then give you the exact code changes needed.
+
+
+Perfect! Now I can give you the exact code changes. Here's what to put where:
+
+1. In style.css - ADD these new rules at the end:
+
+main {
+    display: flex;
+    flex-direction: row;
+    flex: 1;
+    gap: 20px;
+    padding: 20px;
+}
+
+section {
+    flex: 1;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+section:nth-child(1) {
+    background-color: #ffcccb; /* Light red - Māris */
+}
+
+section:nth-child(3) {
+    background-color: #90ee90; /* Light green - Artūrs */
+}
+
+section:nth-child(5) {
+    background-color: #add8e6; /* Light blue - Ēriks */
+}
+
+2. In index.html - REMOVE these lines:
+Delete both <hr> lines (the ones between sections)
+So your HTML sections should look like this (remove the <hr> tags):
+
+<main>
+    <div class="box" id="header"><h1>Mūsu komanda sastāv no 3 dalībniekiem:</h1></div>
+    
+    <section>
+        <h2>Māris Punenovs</h2>
+        <!-- rest of Māris content -->
+    </section>
+
+    <section>
+        <h2>Artūrs Dukaļskis</h2>
+        <!-- rest of Artūrs content -->
+    </section>
+
+    <section>
+        <h2>Ēriks Ralfs Vanags</h2>
+        <!-- rest of Ēriks content -->
+    </section>
+</main>
+
+That's it! This will create three equal horizontal columns with different background colors.
+
+section:nth-child(1) {
+    background-color: #ffcccb; /* Light red - Māris */
+}
+
+section:nth-child(3) {
+    background-color: #90ee90; /* Light green - Artūrs */
+}
+
+section:nth-child(5) {
+    background-color: #add8e6; /* Light blue - Ēriks */
+}
+
+why 1, 3 and 5? 
+

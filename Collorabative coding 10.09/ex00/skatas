@@ -1,0 +1,79 @@
+To center all content on your page (including text, images, and lists), you should:
+
+Center the main container: Add text-align: center; to your main container (e.g., .container or body).
+For lists: To center the bullets and text, use display: inline-block; text-align: left; on the ul and center its parent.
+For images: They will be centered if inside a centered block or you can add display: block; margin: 0 auto; to images.
+
+Example CSS:
+
+body, .container {
+  text-align: center;
+}
+
+section ul {
+  display: inline-block;
+  text-align: left;
+  margin: 0 auto;
+  padding-left: 1.2em; /* keeps bullets visible */
+}
+section img {
+  display: block;
+  margin: 0 auto;
+}
+
+
+This will center all content, including lists and images, on your page. Add these rules to your style.css.
+
+
+
+
+Krasas:
+
+To create a three-column layout with different background colors (red, green, blue) for your team page, here are the possible changes I would suggest:
+
+CSS Changes Needed:
+Restructure the main container:
+
+Change main from a vertical flex layout to a horizontal flex layout
+Set flex-direction: row instead of column
+Add equal spacing with gap property
+Modify sections:
+
+Make each section take equal width with flex: 1
+Add distinct background colors:
+First section (Māris): Light red background
+Second section (Artūrs): Light green background
+Third section (Ēriks): Light blue background
+Add padding and border-radius for better visual separation
+Adjust the header:
+
+Keep the header spanning the full width above the three columns
+The header would remain centered with the orange background
+Remove horizontal rules:
+
+The <hr> elements between sections would no longer be needed since visual separation comes from the different colored backgrounds
+Responsive considerations:
+
+Add media queries to stack columns vertically on smaller screens
+Ensure images and text remain readable on the colored backgrounds
+Visual Result:
+Header spanning full width at top (orange)
+Three equal columns below: red | green | blue
+Each team member in their own colored section
+Footer spanning full width at bottom
+
+background: linear-gradient(to right, #6495ED, #FDFD96);
+
+/* Styles for all links */
+a {
+  color: blue;
+  text-decoration: none;
+  transition: color 0.3s ease; /* Adds a smooth transition to the color change */
+}
+
+/* Styles for links on hover */
+a:hover {
+  color: red; /* Changes the text color to red */
+  background-color: yellow; /* Adds a yellow background */
+  text-decoration: underline; /* Adds an underline on hover */
+}
